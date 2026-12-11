@@ -173,7 +173,10 @@ function act(id,dir=1){
    else enter(null);break;
  case 'begin':enter(null);break;
  case 'continue':enter(saveData());break;
- case 'credits':dialog('credits','Credits','<p class="small">Created by</p><strong>[YOUR NAME]</strong><p>Mossbell</p><p class="note">A woodland adventure with Pip and Rue</p><p class="note">Built with Kontra.js and PeerJS<br>Type by Christian Thalmann · Cormorant Garamond<br>Forest illustrations created with OpenAI image generation</p>');break;
+ case 'credits':
+   dialog('credits','Credits','<p class="small">Created by</p><strong id="creditName"></strong><p>Mossbell</p><p class="note">A woodland adventure with Pip and Rue</p><p class="note">Built with Kontra.js and PeerJS<br>Type by Christian Thalmann · Cormorant Garamond<br>Forest illustrations created with OpenAI image generation</p>');
+   $('creditName').textContent=$('creator').textContent;
+   break;
  case 'settings':settingsPanel();break;
  case 'controls':dialog('controls','Controls',controls);break;
  case 'journal':dialog('journal','Oak memories',game().journal().map(([name,story])=>'<p class="small">'+name+'</p><p>'+(story||'Undiscovered')+'</p>').join(''));break;

@@ -13,8 +13,10 @@ button:focus-visible:not(.choice),input:focus-visible{outline:1px solid var(--go
 #shade{background:radial-gradient(ellipse 37% 73% at 22% 49%,#001a1bbb,#00161765 48%,transparent 84%),linear-gradient(90deg,#00191466,transparent 48%),linear-gradient(0deg,#0017138c,transparent 18%)}
 canvas{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
 #home{position:absolute;top:48%;left:24%;width:min(41.5vw,73vh);transform:translate(-50%,-50%);text-align:center}
-h1{margin:0 0 min(3.35vw,5.8vh);line-height:0;filter:drop-shadow(0 3px 8px #062118)}
+h1{margin:0;line-height:0;filter:drop-shadow(0 3px 8px #062118)}
 h1 img{width:100%}
+.byline{margin:.5vh auto min(2.1vw,3.7vh);font-size:clamp(13px,min(1.6vw,2.85vh),32px);line-height:1.2;letter-spacing:.045em;color:var(--paper);text-shadow:0 1px 4px #001611,0 0 10px #001611}
+#creator{color:var(--gold)}
 #choices{font-size:var(--size);display:grid;justify-content:center;justify-items:center;gap:.51em}
 .choice{position:relative;line-height:1.22;letter-spacing:.038em;white-space:nowrap;color:#f6f6dd;text-shadow:0 2px 4px #001311,0 0 16px #001311;transition:color .24s,transform .26s;text-align:center}
 .choice svg{width:2.48em;height:.86em;position:absolute;top:50%;opacity:0;pointer-events:none;transition:opacity .22s,transform .32s}
@@ -64,6 +66,7 @@ kbd:last-of-type{margin-right:.26em}
 }
 @media(min-aspect-ratio: 2.2){#home{left:26%}}
 @media(max-aspect-ratio: 1){
+ .byline{font-size:clamp(14px,min(4.5vw,2.5vh),25px);margin-bottom:2.2vh}
  #home{width:min(82vw,51vh);left:50%;top:66%}#choices{font-size:min(6.1vw,3.5vh);gap:.36em}
  #shade{background:linear-gradient(0deg,#031814 6%,#031915ef 31%,#0419109e 51%,transparent 69%)}
  #hints{display:none}#tools{right:5vw;bottom:2vh;gap:.55em}

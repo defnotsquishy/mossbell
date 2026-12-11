@@ -35,7 +35,7 @@ The [Pages workflow](.github/workflows/pages.yml) runs the checks and publishes 
 
 ## Files and credits
 
-- `main.js` handles the title, input, options and room screens. The creator line in its Credits dialog is editable.
+- `main.js` handles the title, input, options and room screens. The menu and Credits dialog both use the creator name in `site/index.html`.
 - `game.js` contains the regions, movement, encounters, saves and co-op state. `net.js` handles room connections.
 - `cast.js` draws and animates the characters. `forest.js` renders layered backgrounds, effects, platforms and prompts. The illustration assets in `site/art` were created using OpenAI image generation and encoded as WebP.
 - `music.js` synthesizes the score and effects locally with Web Audio.
