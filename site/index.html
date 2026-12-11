@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#061e1b">
+<meta name="description" content="Take up a bell lantern as Pip, a field mouse with a forest to wake. A hand-illustrated platform adventure for one or two players.">
+<title>Mossbell</title>
+<link rel="icon" href="art/bell.svg">
+<link rel="preload" as="image" href="art/key.webp">
+<link rel="preload" as="font" href="fonts/cormorant.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="branch" fill="currentColor">
+ <path d="M0 20Q46 22 77 15Q50 24 0 20M64 18Q54 7 33 8Q47 19 64 18M48 20Q37 14 22 16Q34 21 48 20M67 18Q53 30 38 30Q51 21 67 18M82 15Q91 9 98 15Q88 21 82 15M72 16Q62 12 61 5Q72 8 72 16"/>
+ <path d="M74 16Q53 12 42 2M74 17Q62 24 54 30" fill="none" stroke="currentColor"/>
+ <path d="M104 9Q105 14 110 15Q105 16 104 21Q103 16 98 15Q103 14 104 9"/>
+</g>
+<g id="full" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></g>
+<g id="vol" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3Z"/><path d="M15 8q4 4 0 8m3-11q7 7 0 14"/></g>
+<g id="quiet" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3Z"/><path d="m16 9 6 6m0-6-6 6"/></g>
+</defs></svg>
+<main id="app">
+<div id="painting"><div id="scene"></div><div id="shade"></div></div>
+<canvas id="world" aria-label="Mossbell adventure"></canvas>
+<section id="home">
+<h1><img src="art/wordmark.webp" alt="Mossbell" draggable="false"></h1>
+<nav id="choices" aria-label="Main menu">
+<button data-do="new">New Game</button>
+<button data-do="continue">Continue</button>
+<button data-do="multi">Multiplayer</button>
+<button data-do="settings">Settings</button>
+<button data-do="credits">Credits</button>
+</nav>
+</section>
+<div id="hints"><span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span><kbd>Enter</kbd> Select</span></div>
+<div id="tools">
+<button id="mute" class="round" data-do="mute" aria-label="Mute audio" title="Mute audio"><svg viewBox="0 0 24 24"><use href="#vol"/></svg></button>
+<button id="fullButton" class="round" data-do="fullscreen" aria-label="Toggle fullscreen" title="Toggle fullscreen"><svg viewBox="0 0 24 24"><use href="#full"/></svg></button>
+</div>
+<div id="hud" hidden>
+<button id="pause" aria-label="Pause" title="Pause (Esc)" class="round" data-do="pause"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+<div id="touch">
+<div><button data-key="ArrowLeft" aria-label="Left">←</button><button data-key="ArrowRight" aria-label="Right">→</button></div>
+<div><button data-key="ShiftLeft" id="wind" hidden>Dash</button><button data-key="KeyE">Use</button><button data-key="KeyJ">Ring</button><button data-key="Space">Jump</button></div>
+</div>
+</div>
+<div id="veil" hidden><section id="panel" role="dialog" aria-modal="true" aria-labelledby="heading"></section></div>
+<div id="notice" role="status" hidden></div><div id="curtain"></div>
+</main>
+<script src="vendor/kontra.min.js"></script>
+<script src="music.js"></script>
+<script src="net.js"></script>
+<script src="cast.js"></script>
+<script src="forest.js"></script>
+<script src="game.js"></script>
+<script src="main.js"></script>
+</body></html>
